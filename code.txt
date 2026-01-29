@@ -1,0 +1,185 @@
+
+
+
+import { test, expect } from '@playwright/test';
+
+test('Ketabrah | add free sample book after login', async ({ page }) => {
+  await page.goto('https://www.git.ir//');
+
+await page.waitForTimeout(2000);
+
+
+  // پیدا کردن دکمه "ورود | ثبت‌نام" در هدر
+  const loginButton = page.locator('span.d-none.d-lg-inline-block:has-text("ورود | ثبت‌نام")');
+  await loginButton.waitFor({ state: 'visible', timeout: 10000 });
+  await loginButton.click();
+  await page.waitForTimeout(2000);
+  console.log('✅ 2. کلیک روی "ورود | ثبت‌نام"');
+
+
+
+  
+//وارد کردن شماره همراه
+
+// 1. منتظر بارگذاری صفحه لاگین
+await page.waitForTimeout(3000);
+
+// 2. پیدا کردن فیلد شماره موبایل
+const phoneInput = page.locator('#email_or_mobile');
+await phoneInput.waitFor({ state: 'visible', timeout: 10000 });
+
+// 3. وارد کردن شماره موبایل
+await phoneInput.fill('09336700297');
+
+
+
+ 
+  // ===== بخش ۶: کلیک روی دکمه "ورود / ثبت نام" =====
+  const submitButton = page.locator('button.btn.btn-git-purple.btn-lg.mt-3.w-100:has-text("ورود / ثبت نام")');
+  await submitButton.click();
+  console.log('✅ 7. روی دکمه "ورود/ثبت نام" کلیک شد');
+  
+
+
+
+  // ===== بخش ۶: وارد کردن رمز عبور =====
+  const passwordInput = page.locator('#password');
+  await passwordInput.fill('Xx123456');
+  console.log('✅ 7. رمز عبور وارد شد');
+
+
+   
+  // ===== بخش ۶: کلیک روی دکمه "ورود / ثبت نام" =====
+  const submitButton1 = page.locator('button.btn.btn-git-purple.btn-lg.mt-3.w-100:has-text("تایید")');
+  await submitButton1.click();
+  console.log('✅ 7. پسورد را وارد کنید ');
+  
+
+
+
+
+ // 4. جستجو - با سلکتور صحیح
+  const searchInput = page.locator('input[type="search"]');
+
+   // فوکوس واقعی
+  await searchInput.focus();
+  
+  // اول منتظر باش المنت ظاهر شود
+  //await searchInput.waitFor({ state: 'visible', timeout: 10000 });
+  
+  // سپس کلیک کن
+  await searchInput.click({force:true});
+  
+  // حالا پر کن
+  await searchInput.fill('توسعه');
+  
+  // Enter بزن
+  await searchInput.press('Enter');
+
+
+
+
+
+  // --- بخش جدید: انتخاب اولین محصول ---
+  // منتظر بارگذاری نتایج بمانید
+  await page.waitForTimeout(3000);
+
+  // پیدا کردن و کلیک روی اولین محصول با استفاده از کلاس ارائه شده
+  // فرض بر این است که این کلاس، container اصلی محصول است.
+  const firstProductCard = page.locator('.card-body.col-8.col-md-10').first();
+  
+  // 1. صبر کن تا المنت ظاهر و پایدار شود
+  await firstProductCard.waitFor({ state: 'visible', timeout: 10000 });
+  
+  // 2. اسکرول به المنت (اختیاری، برای اطمینان از دید بودن)
+  await firstProductCard.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500); // یک تاخیر کوتاه پس از اسکرول
+  
+  // 3. کلیک روی المنت
+  await firstProductCard.click();
+
+  // --- اسکرین‌شات نهایی از صفحه محصول ---
+  // منتظر بارگذاری یا تغییر صفحه بعد از کلیک (در صورت نیاز)
+  await page.waitForTimeout(3000); // یا از page.waitForURL() برای تغییر آدرس استفاده کنید
+
+
+
+  // پیدا کردن دکمه با متن و کلاس مشخص شده
+const addToMyCoursesBtn = page.locator('button.btn.btn-git-purple.mt-3:has-text("افزودن به دوره های من")');
+
+
+
+// کلیک روی دکمه
+await addToMyCoursesBtn.click({force:true});
+
+
+
+// منتظر باز شدن پاپ‌آپ
+await page.waitForTimeout(2000);
+
+
+
+  
+
+    await page.waitForTimeout(3000); // یا از page.waitForURL() برای تغییر آدرس استفاده کنید
+
+  // پیدا کردن دکمه با متن و کلاس مشخص شده
+const addButton = page.locator('#add-to-my-learning-free-modal button:has-text("افزودن به دوره های من")');
+// کلیک روی دکمه
+await addButton.click({force:true});
+
+
+// منتظر بارگذاری کامل صفحه بعد از لاگین
+await page.waitForTimeout(10000);
+
+
+
+// حساب کاربری رو پیدا کن
+const accountMenu = page.locator('#navbarDropdown[aria-expanded="true"]');
+
+
+// یا اگر با ID بهتره:
+// const accountMenu = page.locator('#navbarDropdown');
+
+await accountMenu.waitFor({ state: 'visible', timeout: 10000 });
+console.log('✅ 10. منوی حساب کاربری پیدا شد');
+
+// کلیک برای باز کردن منو
+await accountMenu.click({force:true});
+await page.waitForTimeout(1500);
+console.log('✅ 11. منوی حساب کاربری باز شد');
+
+
+
+// 1. پیدا کردن لینک "دوره های من" داخل dropdown
+const myCoursesLink = page.locator('a.dropdown-item[href*="/profile/my-courses/"]:has-text("دوره های من")');
+
+// یا
+// const myCoursesLink = page.locator('.dropdown-menu.show a:has-text("دوره های من")');
+
+// 2. صبر کن تا ظاهر بشه
+await myCoursesLink.waitFor({ state: 'visible', timeout: 5000 });
+
+// 3. کلیک کن
+await myCoursesLink.click();
+console.log('✅ روی "دوره های من" کلیک شد');
+
+
+// 4. اسکرین‌شات بگیر
+await page.screenshot({
+    path: './my-screenshots/login-phone-entered.png',
+    fullPage: true
+});
+
+
+
+
+
+
+
+  // اسکرین‌شات نهایی
+  await page.screenshot({
+    path: './my-screenshots/sample-added.png',
+    fullPage: true,
+  });
+});
